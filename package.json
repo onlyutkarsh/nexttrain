@@ -9,48 +9,125 @@
     "type": "git",
     "url": "https://github.com/onlyutkarsh/nexttrain.git"
   },
-  "version": "0.0.1",
-  "engines": { "vscode": "^1.90.0" },
-  "categories": ["Other"],
-  "keywords": ["train", "rail", "uk", "departures", "commute", "caltrain", "bart", "bay area"],
-  "activationEvents": ["onStartupFinished"],
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "train",
+    "rail",
+    "uk",
+    "departures",
+    "commute",
+    "caltrain",
+    "bart",
+    "bay area"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "main": "./dist/extension.js",
   "contributes": {
     "colors": [
       {
         "id": "nextTrain.ontime",
         "description": "Status bar text for on-time trains.",
-        "defaults": { "dark": "#4CD964", "light": "#147334", "highContrast": "#4CD964", "highContrastLight": "#147334" }
+        "defaults": {
+          "dark": "#4CD964",
+          "light": "#147334",
+          "highContrast": "#4CD964",
+          "highContrastLight": "#147334"
+        }
       },
       {
         "id": "nextTrain.late",
         "description": "Status bar text for delayed trains.",
-        "defaults": { "dark": "#FF7A1A", "light": "#A54300", "highContrast": "#FF7A1A", "highContrastLight": "#A54300" }
+        "defaults": {
+          "dark": "#FF7A1A",
+          "light": "#A54300",
+          "highContrast": "#FF7A1A",
+          "highContrastLight": "#A54300"
+        }
       },
       {
         "id": "nextTrain.cancelled",
         "description": "Status bar text for cancelled trains.",
-        "defaults": { "dark": "#FF5C5C", "light": "#B41924", "highContrast": "#FF5C5C", "highContrastLight": "#B41924" }
+        "defaults": {
+          "dark": "#FF5C5C",
+          "light": "#B41924",
+          "highContrast": "#FF5C5C",
+          "highContrastLight": "#B41924"
+        }
       }
     ],
     "commands": [
-      { "command": "nextTrain.showBoard", "title": "Show Departures", "category": "Trains" },
-      { "command": "nextTrain.findTrains", "title": "Find Trains", "category": "Trains", "icon": "$(search)" },
-      { "command": "nextTrain.showLogs", "title": "Show Logs", "category": "Trains" },
-      { "command": "nextTrain.swap", "title": "Swap Direction", "category": "Trains", "icon": "$(arrow-swap)" },
-      { "command": "nextTrain.refresh", "title": "Refresh", "category": "Trains", "icon": "$(refresh)" }
+      {
+        "command": "nextTrain.showBoard",
+        "title": "Show Departures",
+        "category": "Trains"
+      },
+      {
+        "command": "nextTrain.findTrains",
+        "title": "Find Trains",
+        "category": "Trains",
+        "icon": "$(search)"
+      },
+      {
+        "command": "nextTrain.showLogs",
+        "title": "Show Logs",
+        "category": "Trains"
+      },
+      {
+        "command": "nextTrain.swap",
+        "title": "Swap Direction",
+        "category": "Trains",
+        "icon": "$(arrow-swap)"
+      },
+      {
+        "command": "nextTrain.refresh",
+        "title": "Refresh",
+        "category": "Trains",
+        "icon": "$(refresh)"
+      }
     ],
     "viewsContainers": {
-      "panel": [{ "id": "nextTrain", "title": "Next Train", "icon": "media/train.svg" }]
+      "panel": [
+        {
+          "id": "nextTrain",
+          "title": "Next Train",
+          "icon": "media/train.svg"
+        }
+      ]
     },
     "views": {
-      "nextTrain": [{ "type": "webview", "id": "nextTrain.board", "name": "Next Train" }]
+      "nextTrain": [
+        {
+          "type": "webview",
+          "id": "nextTrain.board",
+          "name": "Next Train"
+        }
+      ]
     },
     "menus": {
       "view/title": [
-        { "command": "nextTrain.findTrains", "when": "view == nextTrain.board", "group": "navigation@1" },
-        { "command": "nextTrain.swap", "when": "view == nextTrain.board", "group": "navigation@2" },
-        { "command": "nextTrain.refresh", "when": "view == nextTrain.board", "group": "navigation@3" }
+        {
+          "command": "nextTrain.findTrains",
+          "when": "view == nextTrain.board",
+          "group": "navigation@1"
+        },
+        {
+          "command": "nextTrain.swap",
+          "when": "view == nextTrain.board",
+          "group": "navigation@2"
+        },
+        {
+          "command": "nextTrain.refresh",
+          "when": "view == nextTrain.board",
+          "group": "navigation@3"
+        }
       ]
     }
   },
