@@ -31,14 +31,14 @@ Light themes use darker shades for readability.
 The board shows local time for the selected network (UK or Pacific) and
 refreshes every minute while VS Code has focus.
 
-### Check platforms at Edinburgh Waverley (National Rail)
+### Check platforms
 
 Read across each row for the departure time, destination, platform and status.
 In this example, the 14:00 to London Kings Cross leaves from platform 6.
 
 ![Edinburgh Waverley departures for Glasgow, Dundee, London and other destinations](marketplace/edinburgh.png)
 
-### Check delays at Embarcadero (BART)
+### Check delays
 
 The scheduled time is on the left. An orange **Exp** time on the right shows
 when the train is expected to leave. Bay Area platforms come from the timetable
@@ -46,14 +46,14 @@ and don’t reflect live changes.
 
 ![BART departures from Embarcadero with platform numbers and updated departure times](marketplace/embarcadero.png)
 
-### See stops from San Francisco to San Jose (Caltrain)
+### View stops
 
 Select a train to see its stops and expected times. The 06:20 to San Jose
 Diridon, for example, is expected at Palo Alto at 06:58.
 
 ![Expanded San Francisco to San Jose Diridon service with expected times at each stop](marketplace/san-francisco.png)
 
-### Look up earlier departures
+### Show earlier departures
 
 **Show earlier** lists up to five reported departures from the past hour,
 going back no further than midnight. **Show later** returns to upcoming trains.
