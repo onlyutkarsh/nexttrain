@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Set preview version
+        id: preview
+        run: |
+          base=$(node -p "require('./package.json').version")
+          version="${base}-ci.${GITHUB_RUN_NUMBER}.g${GITHUB_SHA:0:7}"
+          npm version "$version" --no-git-tag-version
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - run: npm run package
+      - uses: actions/upload-artifact@v6
+        with:
+          name: nexttrain-${{ steps.preview.outputs.version }}
+          path: nexttrain-${{ steps.preview.outputs.version }}.vsix
+          if-no-files-found: error
+          retention-days: 90

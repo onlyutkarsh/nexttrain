@@ -1,0 +1,24 @@
+Next Train - Attribution and Non-Commercial License
+
+Copyright (c) 2026 onlyutkarsh
+
+You may use, copy, modify and share Next Train and its source code for
+non-commercial purposes only, subject to the following conditions:
+
+1. Keep this license and copyright notice with every copy. Credit
+   "Next Train by onlyutkarsh" and link to https://github.com/onlyutkarsh/nexttrain
+   in the documentation or credits of any distribution. Identify any changes.
+2. Do not sell the software, include it in a paid or advertising-supported
+   product or service, or use it as an internal business tool. Distribute
+   modified versions only under these same terms.
+3. The copyright holder authorizes the Visual Studio Marketplace and Open VSX
+   to host and distribute the extension free of charge to users under these
+   terms.
+
+This license covers only the original work of the copyright holder. It grants
+no rights to the Trainiac service, its API responses, or third-party rail
+data, including data shown in screenshots. Trainiac's terms apply separately:
+https://traini.ac/developers#terms-of-use
+
+The software is provided as is, without warranty. To the extent permitted by
+law, the copyright holder is not liable for losses arising from its use.

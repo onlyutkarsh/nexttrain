@@ -1,0 +1,9 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "install", "type": "shell", "command": "npm install", "presentation": { "reveal": "silent" }, "problemMatcher": [] },
+    { "type": "npm", "script": "compile", "dependsOn": "install", "problemMatcher": "$tsc", "group": { "kind": "build", "isDefault": true } },
+    { "type": "npm", "script": "watch", "isBackground": true, "presentation": { "reveal": "never" }, "problemMatcher": [] },
+    { "type": "npm", "script": "test", "problemMatcher": "$tsc", "group": "test" }
+  ]
+}

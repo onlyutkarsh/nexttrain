@@ -1,0 +1,129 @@
+name: Release to Marketplace
+run-name: Release v${{ inputs.version }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release version (e.g. 0.1.0)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexttrain-release
+  cancel-in-progress: false
+
+env:
+  VERSION: ${{ inputs.version }}
+
+jobs:
+  build:
+    if: github.actor == 'onlyutkarsh' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    outputs:
+      commit: ${{ steps.version_commit.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - name: Validate release version
+        run: |
+          if ! [[ "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::Expected a version in X.Y.Z format"
+            exit 1
+          fi
+          if git show-ref --verify --quiet "refs/tags/v$VERSION"; then
+            echo "::error::Tag v$VERSION already exists"
+            exit 1
+          fi
+          current=$(node -p "require('./package.json').version")
+          if ! printf '%s\n' "$current" "$VERSION" | sort -V -C; then
+            echo "::error::Version cannot be lower than $current"
+            exit 1
+          fi
+          npm version "$VERSION" --no-git-tag-version --allow-same-version
+      - run: npm ci
+      - run: npm test
+      - run: npm run package
+      - name: Commit the release version
+        id: version_commit
+        run: |
+          git add package.json package-lock.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore(release): v$VERSION"
+            git push origin HEAD:main
+          fi
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: vsix
+          path: nexttrain-${{ inputs.version }}.vsix
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        registry: [vsmarketplace, openvsx]
+    environment: ${{ matrix.registry }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.build.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@v7
+        with:
+          name: vsix
+      - name: Publish to Visual Studio Marketplace
+        if: matrix.registry == 'vsmarketplace'
+        env:
+          VSCE_PAT: ${{ secrets.VS_MARKETPLACE_PAT }}
+        run: |
+          : "${VSCE_PAT:?Set VS_MARKETPLACE_PAT in vsmarketplace}"
+          ./node_modules/.bin/vsce publish --packagePath "nexttrain-$VERSION.vsix"
+      - name: Publish to Open VSX
+        if: matrix.registry == 'openvsx'
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          : "${OVSX_PAT:?Set OVSX_PAT in openvsx}"
+          ./node_modules/.bin/ovsx publish "nexttrain-$VERSION.vsix"
+
+  release:
+    needs: [build, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: vsix
+      - name: Create tag and GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ needs.build.outputs.commit }}
+        run: |
+          gh release create "v$VERSION" "nexttrain-$VERSION.vsix" \
+            --repo "$GITHUB_REPOSITORY" --target "$COMMIT" \
+            --title "Release v$VERSION" --generate-notes
